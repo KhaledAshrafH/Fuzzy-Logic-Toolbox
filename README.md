@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cover.png" alt="Fuzzy Logic Toolbox cover" width="100%" />
+<img src="assets/Fuzzy-Logic-Toolbox-cover-rounded.png" alt="Fuzzy Logic Toolbox cover" width="100%" />
 
 # Fuzzy Logic Toolbox
 
