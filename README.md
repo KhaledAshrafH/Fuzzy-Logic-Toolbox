@@ -1,231 +1,190 @@
+<div align="center">
+
+<img src="assets/cover.png" alt="Fuzzy Logic Toolbox cover" width="100%" />
+
 # Fuzzy Logic Toolbox
 
-It's a Java-based application that provides functions and tools for designing and simulating fuzzy logic systems. It offers a user-friendly interface for creating and testing fuzzy logic systems by allowing users to define and configure input variables, output variables, membership functions, rules, and defuzzification methods.
+**Build a fuzzy inference system in plain text (variables, triangular and trapezoidal sets, IF-THEN rules) and get a crisp, labelled answer, from the console or a Swing GUI that plots every membership function.**
 
-## Features
+<p>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Java_Swing-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java Swing" />
+  <img src="https://img.shields.io/badge/JFreeChart-C0392B?style=for-the-badge" alt="JFreeChart" />
+</p>
 
-The Fuzzy Logic Toolbox offers the following key features:
+<a href="https://khaledashraf.vercel.app/en/projects/fuzzy-logic-toolbox"><b>Portfolio</b></a> &nbsp;•&nbsp; <a href="https://github.com/KhaledAshrafH/Fuzzy-Logic-Toolbox/issues"><b>Report an Issue</b></a>
 
-### 1. Create a New Fuzzy System
+</div>
 
-Users can create a new fuzzy logic system by providing a name and a brief description. This allows users to define the purpose and context of the system they are building.
+---
 
-### 2. Add Variables
+## 📖 About
 
-Users can define input and output variables for the fuzzy logic system. Each variable has a name, type (input or output), and a range of possible values. Adding variables allows users to specify the parameters that affect the system's behavior.
+**Fuzzy Logic Toolbox** builds and runs **fuzzy inference systems** for the *Soft Computing* course at FCAI, Cairo University. You describe the problem in plain text: the input and output variables, their linguistic terms (*low*, *medium*, *high*…) and the IF-THEN rules that link them. The toolbox then turns crisp inputs into a crisp output and its label, for example **“The predicted risk is normal (37.5)”**.
 
-### 3. Add Fuzzy Sets to Variables
+It runs in two modes:
 
-Users can define fuzzy sets for each input and output variable. Fuzzy sets are used to represent linguistic terms, such as "low," "medium," and "high." The toolbox supports triangular and trapezoidal membership functions, which define the shape and boundaries of the fuzzy sets.
+| | 🖥️ Console | 🪟 GUI |
+|---|---|---|
+| **Input** | Typed step by step from a menu | A text file with the same keystrokes, such as [`input.txt`](input.txt) |
+| **Output** | Screen + `output.txt` | Result panel + `output.txt` in a folder you choose |
+| **Charts** | | One JFreeChart window per variable |
 
-### 4. Add Rules
+<p align="center">
+  <img src="assets/gui.png" alt="Fuzzy Logic Toolbox GUI showing the predicted risk and wash time" width="480" />
+</p>
 
-Users can define the rules that govern the behavior of the fuzzy logic system. Rules are specified in the format of "IF \[condition\] THEN \[conclusion\]." By adding rules, users can express the logical relationships between input variables and determine the appropriate output values based on the system's inputs.
+## 🔄 How It Works
 
-### 5. Run Simulation on Crisp Values
-
-Users can input crisp (precise) values for the input variables and simulate the fuzzy logic system. The simulation includes fuzzification, where crisp values are mapped to fuzzy sets based on their membership degrees, inference, where fuzzy rules are applied to determine the output fuzzy sets, and defuzzification, where the output fuzzy sets are converted back to crisp values using various defuzzification methods (e.g., weighted average).
-
-### 6. Error Handling
-
-The toolbox includes error handling mechanisms to alert users if there are missing or invalid inputs. This helps users identify and correct any issues in their fuzzy logic system design.
-
-### 7. File I/O
-
-The toolbox supports reading from and writing to file, allowing users to save and load fuzzy logic systems for future use. This feature enables users to easily store and share their fuzzy logic systems with others.
-
-## Installation and Setup
-
-To use the Fuzzy Logic Toolbox, follow these steps:
-
-1. Download the Fuzzy Logic Toolbox repository from [GitHub](https://github.com/KhaledAshrafH/Fuzzy-Logic-Toolbox).
-
-2. Make sure you have Java Development Kit (JDK) installed on your system.
-
-3. Open the project in your preferred Java Integrated Development Environment (IDE).
-
-4. Build the project to generate the executable JAR file.
-
-5. Run the JAR file to launch the Fuzzy Logic Toolbox application.
-
-## Usage Example
-
-Here's an example usage scenario to demonstrate the functionality of the Fuzzy Logic Toolbox:
-
+```mermaid
+flowchart LR
+    A[Crisp inputs<br/>funding = 50<br/>experience = 40] --> B[Fuzzification<br/>degree of membership<br/>in every fuzzy set]
+    B --> C[Inference<br/>NOT = 1 − μ<br/>AND = min · OR = max]
+    C --> D[Aggregation<br/>strongest rule<br/>per output set]
+    D --> E[Defuzzification<br/>weighted average<br/>of set centroids]
+    E --> F[risk = 37.5<br/>label: normal]
 ```
-Fuzzy Logic Toolbox
-===================
-1- Create a new fuzzy system
-2- Quit
-1
 
-Enter the system’s name and a brief description:
-------------------------------------------------
-Project Risk Estimation
-The problem is to estimate the risk level of a project based on the project
-funding and the technical experience of the project’s team members.
+1. **Fuzzification:** each input's crisp value is matched against the edges of every triangle (`TRI a b c`) or trapezoid (`TRAP a b c d`) to get its membership degree from 0 to 1.
+2. **Inference:** for each rule, `not` is applied first, then `and`, then `or`. The result is the rule's firing strength.
+3. **Aggregation:** each output set keeps the strongest rule that points to it.
+4. **Defuzzification:** each output set is reduced to its centroid (the mean of its points), and the result is the average of the centroids weighted by those strengths.
+5. **Label:** the output range `[0, upper]` is split into as many equal parts as there are sets, and the part the result falls in names it.
 
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-1
+## 🧪 Example: Project Risk Estimation
 
-Enter the variable’s name, type (IN/OUT) and range ([lower, upper]):
-(Press x to finish)
---------------------------------------------------------------------
-proj_funding IN [0, 100]
-exp_level IN [0, 60]
-risk OUT [0, 100]
-x
+The first system in [`input.txt`](input.txt) estimates a project's risk from its funding and its team's experience:
 
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-4
+```text
+proj_funding IN  [0,100]   very_low TRAP 0 0 10 30 · low TRAP 10 30 40 60 · medium TRAP 40 60 70 90 · high TRAP 70 90 100 100
+exp_level    IN  [0,60]    beginner TRI 0 15 30    · intermediate TRI 15 30 45 · expert TRI 30 60 60
+risk         OUT [0,100]   low TRI 0 25 50         · normal TRI 25 50 75       · high TRI 50 100 100
+```
 
-CAN’T START THE SIMULATION! Please add the fuzzy sets and rules first
+<p align="center">
+  <img src="assets/charts-risk.png" alt="Membership function charts for proj_funding, exp_level and risk" width="100%" />
+</p>
 
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-2
+**Step by step for funding = 50 and experience = 40** (worked by hand and matched by the program):
 
-Enter the variable’s name:
---------------------------
-exp_level
-Enter the fuzzy set name, type (TRI/TRAP) and values: (Press x to finish)
------------------------------------------------------
-beginner TRI 0 15 30
-intermediate TRI 15 30 45
-expert TRI 30 60 60
-x
+| Step | Values |
+|---|---|
+| Fuzzification | funding: low **0.5**, medium **0.5** · experience: intermediate **0.33**, expert **0.33** |
+| Rule 1: `proj_funding high or exp_level expert => risk low` | max(0, 0.33) = **0.33** → low |
+| Rule 2: `proj_funding medium and exp_level intermediate => risk normal` | min(0.5, 0.33) = **0.33** → normal |
+| Rules 3–5 (`medium and beginner`, `low and beginner`, `very_low and not expert`) | **0** |
+| Centroids | low = 25 · normal = 50 · high = 83.3 |
+| Weighted average | (0.33 × 25 + 0.33 × 50) / (0.33 + 0.33) = **37.5** |
+| Label | 37.5 is in the second third of [0, 100] → **normal** |
 
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-2
+The second system decides a washing machine's **wash time** from *dirt* and *fabric*, with rules such as `dirt small and not fabric soft or dirt medium and fabric soft => Wash_time small`:
 
-Enter the variable’s name:
---------------------------
-proj_funding
-Enter the fuzzy set name, type (TRI/TRAP) and values: (Press x to finish)
------------------------------------------------------
-very_low TRAP 0 0 10 30
-low TRAP 10 30 40 60
-medium TRAP 40 60 70 90
-high TRAP 70 90 100 100
-x
+<p align="center">
+  <img src="assets/charts-wash.png" alt="Membership function charts for dirt, fabric and Wash_time" width="100%" />
+</p>
 
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-2
+Running `input.txt` in the GUI writes exactly the committed [`output.txt`](output.txt):
 
-Enter the variable’s name:
---------------------------
-risk
-Enter the fuzzy set name, type (TRI/TRAP) and values: (Press x to finish)
------------------------------------------------------
-low TRI 0 25 50
-normal TRI 25 50 75
-high TRI 50 100 100
-x
-
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-3
-
-Enter the rules in this format: (Press x to finish)
-IN_variable set operator IN_variable set => OUT_variable set
-------------------------------------------------------------
-proj_funding high or exp_level expert => risk low
-proj_funding medium and exp_level intermediate => risk normal
-proj_funding medium and exp_level beginner => risk normal
-proj_funding low and exp_level beginner => risk high
-proj_funding very_low and_not exp_level expert => risk high
-x
-
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-4
-
-Enter the crisp values:
------------------------
-proj_funding: 50
-exp_level: 40
-Running the simulation…
+```text
+Running the simulation...
 Fuzzification => done
 Inference => done
 Defuzzification => done
 The predicted risk is normal (37.5)
-
-Main Menu:
-==========
-1- Add variables.
-2- Add fuzzy sets to an existing variable.
-3- Add rules.
-4- Run the simulation on crisp values.
-Close
-
-Fuzzy Logic Toolbox
-===================
-1- Create a new fuzzy system
-2- Quit
-2
+The predicted Wash_time is small (18.75)
 ```
 
-## Contributing
+## 📝 Input Format
 
-Contributions to the Fuzzy Logic Toolbox are welcome. If you would like to contribute, please follow these steps:
+The same commands work typed in the console or saved in a file for the GUI:
 
-1. Fork the repository on GitHub.
+| Step | Command | Then type | Example |
+|---|:-:|---|---|
+| New system | `1` | A name, then a description that **ends with a period** | `Project Risk Estimation` |
+| Add variables | `1` | `name IN\|OUT [lower,upper]` per line, then `x` | `exp_level IN [0,60]` |
+| Add fuzzy sets | `2` | The variable's name, then `set TRI a b c` or `set TRAP a b c d` per line, then `x` | `expert TRI 30 60 60` |
+| Add rules | `3` | `var set [and\|or [not]] var set … => out set [and out set]`, then `x` | `proj_funding very_low and not exp_level expert => risk high` |
+| Run | `4` | One crisp value per input variable, in the order they were added | `50` then `40` |
+| Close the system | `close` | | |
+| Quit | `2` | | |
 
-2. Create a new branch for your feature or bug fix.
+- A rule can set **several outputs** at once: `… => risk low and risk2 high` becomes one rule per output.
+- Fuzzy sets can only be added after the variables, rules after the sets, and the simulation needs both sets and rules. Otherwise the menu prints a message such as `CANT START THE SIMULATION! Please add the fuzzy sets and rules first.`
 
-3. Make the necessary changes in your branch.
+> [!WARNING]
+> **Known issues (found by running the program):**
+> - **Whole numbers only.** Ranges, set points and crisp values are read as integers: typing `50.5` stops the program with `InputMismatchException`. The range parser also drops minus signs, so `[-10,10]` is read as `[10,10]`.
+> - **If no rule fires** (for example funding = 35 and experience = 0), the weighted average is 0 / 0 and the program stops with `IndexOutOfBoundsException`.
+> - The **label** comes from splitting `[0, upper]` into equal parts, not from the output sets, so it ignores the lower bound and can differ from the set with the highest membership.
+> - After a simulation, console output is redirected to a file named `con.txt`. On Windows that name is the console device, so nothing changes; on Linux and macOS the menus disappear into a `con.txt` file.
+> - In console mode, `output.txt` keeps every result since the program started, not only the last run.
+> - `close` (any word starting with `c`) leaves a system, but the menu does not list it.
 
-4. Test your changes thoroughly.
+## 🛠️ Tech Stack
 
-5. Submit a pull request to the main repository.
+| Area | Technologies |
+|---|---|
+| **Language** | Java 15+ (text blocks, switch expressions); tested on JDK 21 |
+| **GUI** | Java Swing (file choosers, result panel) |
+| **Charts** | JFreeChart 1.0.1, JCommon 1.0.0 |
+| **Fuzzy logic** | Triangular and trapezoidal membership functions, min / max / 1 − μ for AND / OR / NOT, Weighted-average defuzzification |
 
-6. Provide a clear description of your changes and the problem they solve.
+## 📁 Project Structure
 
-7. Be responsive to any feedback or questions regarding your pull request.
+```text
+Fuzzy-Logic-Toolbox
+├── src/Main.java          # everything: data classes, fuzzification, inference, defuzzification, console menus, Swing GUI, charts
+├── Jar_File/              # jfreechart-1.0.1.jar, jcommon-1.0.0.jar
+├── input.txt              # two example systems (project risk, wash time) for the GUI
+├── output.txt             # the result of running input.txt
+├── inputs.txt             # scratch notes and debug output from development
+└── out/                   # compiled classes (committed)
+```
 
-## Team
-This project was created by a team of three computer science students at Faculty of Computers and Artificial Intelligence Cairo University. The team members are:
+## 🚀 Getting Started
 
-- [Khaled Ashraf](https://github.com/KhaledAshrafH).
-- [Ahmed Sayed](https://github.com/AhmedSayed117).
-- [Ebarhim Muhammed](https://github.com/EbrahimHeggy).
+**Prerequisites:** JDK 15 or newer.
 
-## Acknowledgment
+```bash
+git clone https://github.com/KhaledAshrafH/Fuzzy-Logic-Toolbox.git
+cd Fuzzy-Logic-Toolbox
+javac -cp "Jar_File/*" -d bin src/Main.java
+java -cp "bin:Jar_File/*" Main
+```
 
-This Project is based on Soft Computing course at Faculty of Computers and Artificial Intelligence Cairo University. We would like to thank Dr. Samar Hesham for his guidance and support throughout this course.
+On Windows, use `;` instead of `:`. In IntelliJ IDEA, open the folder: the JFreeChart jars are already set up as libraries.
 
-## License
+```text
+Fuzzy Logic Toolbox
+===================
+1- Run with GUI
+2- Run with Console
+3- Quit
+```
 
-The Fuzzy Logic Toolbox is released under the [MIT License](LICENSE.md). You are free to use, modify, and distribute the toolbox in accordance with the terms of this license.
+- **GUI:** choose `input.txt`, choose an output folder, and press **Run**. The result appears in the panel and in `output.txt`, and one chart opens for each variable.
+- **Console:** follow the menus as in the [input format](#-input-format) table. You can also replay the example: `(echo 2; cat input.txt; echo; echo 3) | java -cp "bin:Jar_File/*" Main`, then read `output.txt`.\
+
+## 👥 Team
+
+| Name | GitHub |
+|---|---|
+| Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
+| Ahmed Sayed | [@AhmedSayed117](https://github.com/AhmedSayed117) |
+| Ebrahim Muhammed | [@EbrahimHeggy](https://github.com/EbrahimHeggy) |
+
+## 🙏 Acknowledgments
+
+Built for the *Soft Computing* course at the Faculty of Computers and Artificial Intelligence, Cairo University. Thanks to Dr. Samar Hesham for the guidance throughout the course.
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE.md`](LICENSE.md) for details.
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
