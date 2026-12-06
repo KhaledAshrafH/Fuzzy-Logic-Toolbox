@@ -31,7 +31,7 @@ It runs in two modes:
 | **Charts** | | One JFreeChart window per variable |
 
 <p align="center">
-  <img src="assets/gui.png" alt="Fuzzy Logic Toolbox GUI showing the predicted risk and wash time" width="480" />
+  <img src="assets/gui_.png" alt="Fuzzy Logic Toolbox GUI showing the predicted risk and wash time" width="480" />
 </p>
 
 ## 🔄 How It Works
@@ -110,15 +110,6 @@ The same commands work typed in the console or saved in a file for the GUI:
 
 - A rule can set **several outputs** at once: `… => risk low and risk2 high` becomes one rule per output.
 - Fuzzy sets can only be added after the variables, rules after the sets, and the simulation needs both sets and rules. Otherwise the menu prints a message such as `CANT START THE SIMULATION! Please add the fuzzy sets and rules first.`
-
-> [!WARNING]
-> **Known issues (found by running the program):**
-> - **Whole numbers only.** Ranges, set points and crisp values are read as integers: typing `50.5` stops the program with `InputMismatchException`. The range parser also drops minus signs, so `[-10,10]` is read as `[10,10]`.
-> - **If no rule fires** (for example funding = 35 and experience = 0), the weighted average is 0 / 0 and the program stops with `IndexOutOfBoundsException`.
-> - The **label** comes from splitting `[0, upper]` into equal parts, not from the output sets, so it ignores the lower bound and can differ from the set with the highest membership.
-> - After a simulation, console output is redirected to a file named `con.txt`. On Windows that name is the console device, so nothing changes; on Linux and macOS the menus disappear into a `con.txt` file.
-> - In console mode, `output.txt` keeps every result since the program started, not only the last run.
-> - `close` (any word starting with `c`) leaves a system, but the menu does not list it.
 
 ## 🛠️ Tech Stack
 
